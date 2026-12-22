@@ -1,3 +1,7 @@
+
+
+
+
 # Rocketbot Telescope
   
 Module for Rocketbot Telescope  
@@ -37,7 +41,13 @@ To use this module you must:
 Command to login to Telescope
 |Parameters|Description|example|
 | --- | --- | --- |
+|You must enter either the ini file or the connection data to connect|||
+|User|Insert a user to connect|my_user@rocketbot.com|
+|Password|Insert a password to connect|*******|
+|Server URL|Insert a url server to connect| https://hubble.myrb.io|
 |Path to .ini file|Select the .ini file to connect|C:/Users/User/Desktop/file.ini|
+|Assign result to variable|Name of the variable where the result of the execution of the command will be assigned.|result|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Upload document
   
@@ -47,6 +57,7 @@ Upload document to get text
 |Select File|Select the document to upload to get the text|C:/Users/User/Desktop/document.jpg|
 |Template token|Template token in Telescope|RCKU2GKCUP4XB5VW|
 |Set to var|Variable where the text obtained will be stored|var|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Upload documents
   
@@ -56,6 +67,7 @@ Upload multiple documents to get text
 |Select Folder|Select the folder where the documents to upload are located|C:/Users/User/Desktop/folder|
 |Template ID|Template ID in Telescope|RCKU2GKCUP4XB5VW|
 |Set to var|Variable where the content of the documents will be stored|var|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Check result status
   
@@ -64,6 +76,7 @@ Returns the status of a result
 | --- | --- | --- |
 |Result Token|Result token of a text extraction process|4YLXHLLD4IXM621P|
 |Set to var|Variable where the result of the check will be stored|var|
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|
 
 ### Get result
   
@@ -72,3 +85,4 @@ Get data from a result
 | --- | --- | --- |
 |Result token|Result token of a text extraction process|RCKU2GKCUP4XB5VW|
 |Set result to var|Variable where the result will be stored||
+|Optional timeout (seconds)|Optional timeout for each request. Leave blank to use the default values.|seconds|

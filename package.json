@@ -7,7 +7,7 @@
 		"pr": "Módulo para Rocketbot Telescope"
 	},
 	"disclaimer": "THERE IS NO WARRANTY FOR THE PROGRAM, TO THE EXTENT PERMITTED BY APPLICABLE LAW. EXCEPT WHEN OTHERWISE STATED IN WRITING THE COPYRIGHT HOLDERS AND/OR OTHER PARTIES PROVIDE THE PROGRAM “AS IS” WITHOUT WARRANTY OF ANY KIND, EITHER EXPRESSED OR IMPLIED, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE. THE ENTIRE RISK AS TO THE QUALITY AND PERFORMANCE OF THE PROGRAM IS WITH YOU. SHOULD THE PROGRAM PROVE DEFECTIVE, YOU ASSUME THE COST OF ALL NECESSARY SERVICING, REPAIR OR CORRECTION.",
-	"version": "1.3.2",
+	"version": "1.3.3",
 	"license": "MIT",
 	"homepage": "https://rocketbot.com",
 	"linux": true,
@@ -156,7 +156,30 @@
 						"remove_vars": true,
 						"id": "result",
 						"css": "col-md-12"
-					}
+					},
+				    {
+				        "type": "input",
+				        "placeholder": {
+				            "es": "segundos",
+				            "en": "seconds",
+				            "pr": "segundos"
+				        },
+				        "title": {
+				            "es": "Timeout opcional (segundos)",
+				            "en": "Optional timeout (seconds)",
+				            "pr": "Timeout opcional (segundos)"
+				        },
+				        "description": {
+				            "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+				            "en": "Optional timeout for each request. Leave blank to use the default values.",
+				            "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+				        },
+				        "id": "timeout_opcional",
+				        "css": "col-md-6",
+				        "data_type": "str",
+				        "default": null,
+				        "required": false
+				    }
 				]
 			},
 			"video_youtube": "",
@@ -263,7 +286,30 @@
 						},
 						"id": "result",
 						"css": "col-md-6"
-					}
+					},
+				    {
+				        "type": "input",
+				        "placeholder": {
+				            "es": "segundos",
+				            "en": "seconds",
+				            "pr": "segundos"
+				        },
+				        "title": {
+				            "es": "Timeout opcional (segundos)",
+				            "en": "Optional timeout (seconds)",
+				            "pr": "Timeout opcional (segundos)"
+				        },
+				        "description": {
+				            "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+				            "en": "Optional timeout for each request. Leave blank to use the default values.",
+				            "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+				        },
+				        "id": "timeout_opcional",
+				        "css": "col-md-6",
+				        "data_type": "str",
+				        "default": null,
+				        "required": false
+				    }
 				]
 			},
 			"video_youtube": "",
@@ -294,7 +340,7 @@
 			},
 			"pr": {
 				"title": "Carregar documentos",
-				"description": "Carregue vários documentos para obter texto",
+				"description": "Envie vários documentos para extrair o texto.",
 				"title_options": "Selecione uma opção",
 				"options": null
 			},
@@ -360,7 +406,8 @@
 						},
 						"title": {
 							"es": "Asignar a variable",
-							"en": "Set to var"
+							"en": "Set to var",
+							"pr": "Atribuir à variável"
 						},
 						"description": {
 							"es": "Variable donde se guardará el contenido de los documentos",
@@ -369,7 +416,30 @@
 						},
 						"id": "result",
 						"css": "col-md-6"
-					}
+					},
+				    {
+				        "type": "input",
+				        "placeholder": {
+				            "es": "segundos",
+				            "en": "seconds",
+				            "pr": "segundos"
+				        },
+				        "title": {
+				            "es": "Timeout opcional (segundos)",
+				            "en": "Optional timeout (seconds)",
+				            "pr": "Timeout opcional (segundos)"
+				        },
+				        "description": {
+				            "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+				            "en": "Optional timeout for each request. Leave blank to use the default values.",
+				            "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+				        },
+				        "id": "timeout_opcional",
+				        "css": "col-md-6",
+				        "data_type": "str",
+				        "default": null,
+				        "required": false
+				    }
 				]
 			},
 			"video_youtube": "",
@@ -451,7 +521,30 @@
 						},
 						"id": "result",
 						"css": "col-md-6"
-					}
+					},
+				    {
+				        "type": "input",
+				        "placeholder": {
+				            "es": "segundos",
+				            "en": "seconds",
+				            "pr": "segundos"
+				        },
+				        "title": {
+				            "es": "Timeout opcional (segundos)",
+				            "en": "Optional timeout (seconds)",
+				            "pr": "Timeout opcional (segundos)"
+				        },
+				        "description": {
+				            "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+				            "en": "Optional timeout for each request. Leave blank to use the default values.",
+				            "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+				        },
+				        "id": "timeout_opcional",
+				        "css": "col-md-6",
+				        "data_type": "str",
+				        "default": null,
+				        "required": false
+				    }
 				]
 			},
 			"video_youtube": "",
@@ -528,7 +621,30 @@
 						},
 						"id": "result_",
 						"css": "col-md-6"
-					}
+					},
+				    {
+				        "type": "input",
+				        "placeholder": {
+				            "es": "segundos",
+				            "en": "seconds",
+				            "pr": "segundos"
+				        },
+				        "title": {
+				            "es": "Timeout opcional (segundos)",
+				            "en": "Optional timeout (seconds)",
+				            "pr": "Timeout opcional (segundos)"
+				        },
+				        "description": {
+				            "es": "Timeout opcional para cada solicitud en segundos. Vacio usa los valores predeterminados.",
+				            "en": "Optional timeout for each request. Leave blank to use the default values.",
+				            "pr": "Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao."
+				        },
+				        "id": "timeout_opcional",
+				        "css": "col-md-6",
+				        "data_type": "str",
+				        "default": null,
+				        "required": false
+				    }
 				]
 			},
 			"video_youtube": "",

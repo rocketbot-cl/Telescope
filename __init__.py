@@ -1,7 +1,40 @@
 import configparser
 import json
+import math
 import os
 import requests
+
+
+def request(method, url, timeout=None, **kwargs):
+    DEFAULT_CONNECT_TIMEOUT = 30
+    DEFAULT_READ_TIMEOUT = 300
+    GET_READ_TIMEOUT = 60
+
+    if timeout is None:
+        timeout = GetParams("timeout_opcional")
+    if timeout in (None, ""):
+        timeout = (DEFAULT_CONNECT_TIMEOUT,
+                   GET_READ_TIMEOUT if method.upper() == "GET" else DEFAULT_READ_TIMEOUT)
+    else:
+        message = "El timeout debe ser un número finito mayor que 0 segundos."
+        try:
+            values = timeout if isinstance(timeout, (tuple, list)) else (timeout, timeout)
+            if len(values) != 2:
+                raise ValueError
+            timeout = tuple(float(value) for value in values)
+        except (TypeError, ValueError, OverflowError):
+            raise ValueError(message)
+        if not all(math.isfinite(value) and value > 0 for value in timeout):
+            raise ValueError(message)
+
+    try:
+        return requests.request(method, url, timeout=timeout, **kwargs)
+    except requests.exceptions.ConnectTimeout:
+        raise Exception(f"Could not connect within {timeout[0]:g} seconds.")
+    except requests.exceptions.ReadTimeout:
+        raise Exception(f"Server did not respond within {timeout[1]:g} seconds.")
+    except requests.exceptions.ConnectionError as error:
+        raise Exception(f"Connection error: {error}")
 
 global token
 global server_
@@ -37,7 +70,7 @@ if module == 'Login':
     
     try:
         data = {'email': email_, 'password': pass_}
-        res = requests.post(server_ + '/api/auth/login', data,
+        res = request('POST', server_ + '/api/auth/login', data=data,
                             headers={'content-type': 'application/x-www-form-urlencoded'})
 
         if res.status_code == 200:
@@ -68,7 +101,7 @@ if module == 'UploadDocument':
     try:
         data = {'template_token': template_id}
         tmp = open(document, 'rb')
-        res = requests.post(server_ + 'api/process/async', data=data,
+        res = request('POST', server_ + 'api/process/async', data=data,
                             files={'file': tmp}, headers={'Authorization': 'Bearer ' + token})
 
         if res.status_code == 200:
@@ -106,7 +139,7 @@ if module == 'UploadFolder':
         for f in os.listdir(os.path.normpath(folder)):
             if os.path.basename(f).endswith('jpg') or os.path.basename(f).endswith('jpeg') or os.path.basename(f).endswith('png') or os.path.basename(f).endswith('pdf'):
                 files[os.path.splitext(f)[0]] = open(os.path.join(folder, f), 'rb')
-        res = requests.post(server_ + 'api/process/batch', files=files, data=data, headers={'Authorization': 'Bearer ' + token})
+        res = request('POST', server_ + 'api/process/batch', files=files, data=data, headers={'Authorization': 'Bearer ' + token})
         if res.status_code == 200:
             if result:
                 SetVar(result, res.json()['data'])
@@ -124,7 +157,7 @@ if module == 'CheckResultStatus':
         raise Exception('Missing token')
 
     try:
-        res = requests.post(server_ + 'api/result/check/' + token_, headers={'Authorization': 'Bearer ' + token})
+        res = request('POST', server_ + 'api/result/check/' + token_, headers={'Authorization': 'Bearer ' + token})
         if res.status_code == 200:
             if result:
                 SetVar(result, res.json()['data'])
@@ -142,7 +175,7 @@ if module == 'GetResult':
         raise Exception('Missing token')
 
     try:
-        res = requests.post(server_ + 'api/result/get/' + token_, headers={'Authorization': 'Bearer ' + token})
+        res = request('POST', server_ + 'api/result/get/' + token_, headers={'Authorization': 'Bearer ' + token})
         if res.status_code == 200:
             tmp = res.json()['data']
             tmp = json.loads(tmp['result'])

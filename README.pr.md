@@ -1,3 +1,7 @@
+
+
+
+
 # Rocketbot Telescope
   
 Módulo para Rocketbot Telescope  
@@ -15,13 +19,13 @@ Para instalar o módulo no Rocketbot Studio, pode ser feito de duas formas:
 
 
 1. Login Telescope  
-Comando para conectar ao Telescope
+Comando para conectar a Telescope
 
 2. Carregar documento  
 Carregar documento para obter texto
 
 3. Carregar documentos  
-Carregue vários documentos para obter texto
+Envie vários documentos para extrair o texto.
 
 4. Consultar estado do resultado  
 Retorna o status de um resultado

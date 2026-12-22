@@ -1,3 +1,7 @@
+
+
+
+
 # Rocketbot Telescope
   
 Módulo para Rocketbot Telescope  
@@ -36,10 +40,16 @@ Para usar este módulo você deve:
 
 ### Login Telescope
   
-Comando para conectar ao Telescope
+Comando para conectar a Telescope
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
+|Adicionar a URL do servidor para se conectar|||
+|Usuário|Adicionar um usuário para conceder|my_user@rocketbot.com|
+|Usuário|Adicionar uma senha para se conectar|*******|
+|URL do servidor|Adicionar a URL do servidor para se conectar| https://hubble.myrb.io|
 |Caminho para o arquivo .ini|Selecione o arquivo .ini para conectar|C:/Users/User/Desktop/arquivo.ini|
+|Atribuir resultado a variável|Nome da variável onde será atribuído o resultado da execução do comando.|result|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Carregar documento
   
@@ -49,15 +59,17 @@ Carregar documento para obter texto
 |Selecione o arquivo|Selecione o documento para carregar para obter o texto|C:/Users/User/Desktop/documento.jpg|
 |Token de Template|Token de Template no Telescope|RCKU2GKCUP4XB5VW|
 |Atribuir a variável|Variável onde o texto obtido será armazenado|var|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Carregar documentos
   
-Carregue vários documentos para obter texto
+Envie vários documentos para extrair o texto.
 |Parâmetros|Descrição|exemplo|
 | --- | --- | --- |
 |Selecione a pasta|Selecione a pasta onde estão localizados os documentos a serem carregados|C:/Users/User/Desktop/pasta|
 |Template ID|ID de Template no Telescope|RCKU2GKCUP4XB5VW|
-|Set to var|Variável onde o conteúdo dos documentos será armazenado|var|
+|Atribuir à variável|Variável onde o conteúdo dos documentos será armazenado|var|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Consultar estado do resultado
   
@@ -66,6 +78,7 @@ Retorna o status de um resultado
 | --- | --- | --- |
 |Token de resultado|Token de resultado de um processo de extração de texto|4YLXHLLD4IXM621P|
 |Atribuir a variável|Variável onde o resultado da consulta será armazenado|var|
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
 
 ### Obter resultado
   
@@ -74,3 +87,4 @@ Obter informação de um resultado
 | --- | --- | --- |
 |Token de resultado|Token de resultado de um processo de extração de texto|RCKU2GKCUP4XB5VW|
 |Atribuir resultado a variável|Variável onde o resultado será armazenado||
+|Timeout opcional (segundos)|Tempo limite opcional para cada solicitacao em segundos. Vazio usa os valores padrao.|segundos|
